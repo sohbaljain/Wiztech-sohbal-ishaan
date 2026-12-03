@@ -10,10 +10,10 @@ import { RiskBadge } from "@/components/ui";
 import type { ChatMessage, TransactionContextItem } from "@/types/financial";
 
 const SUGGESTIONS = [
+  "What can you help me with?",
   "How can I identify a suspicious UPI request?",
   "What should I do if a transaction appears fraudulent?",
   "Why was my transaction flagged?",
-  "How can I protect my online banking account?",
 ];
 
 const CHAT_KEY = "finguard.chat.v1";
@@ -95,7 +95,7 @@ export default function AssistantPage() {
       <PageHeader
         eyebrow="AI financial safety assistant"
         title="Ask FinGuard"
-        description="General financial safety guidance powered by Gemini. Not a guaranteed fraud determination or investment advice."
+        description="Ask a question, explore an idea, or understand a payment. Powered by Gemini."
         actions={messages.length > 0 && (
           <button className="btn btn-ghost" onClick={() => { setMessages([]); setError(null); }} disabled={loading}><Trash2 className="h-4 w-4" /> Clear conversation</button>
         )}
@@ -115,8 +115,8 @@ export default function AssistantPage() {
               <div className="mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-brand/20 to-brand-2/20 ring-1 ring-brand/30">
                 <Sparkles className="h-7 w-7 text-brand" />
               </div>
-              <h2 className="text-2xl font-extrabold tracking-tight">How can I help you stay safe?</h2>
-              <p className="mt-2 text-sm text-muted">Ask about suspicious payments, scams, or why a transaction was flagged. Never share passwords, PINs, OTPs or account numbers.</p>
+              <h2 className="text-2xl font-extrabold tracking-tight">What would you like to know?</h2>
+              <p className="mt-2 text-sm text-muted">Ask naturally about everyday topics or your transactions. Keep passwords, PINs, OTPs and account numbers private.</p>
               <div className="mt-7 grid w-full gap-2 sm:grid-cols-2">
                 {SUGGESTIONS.map((s, i) => (
                   <button key={s} onClick={() => send(s, messages)} className="card card-hover p-4 text-left text-sm font-medium animate-fade-up" style={{ animationDelay: `${100 + i * 80}ms` }}>{s}</button>
