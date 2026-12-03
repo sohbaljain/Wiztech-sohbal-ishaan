@@ -1,68 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Info, Lightbulb, ListChecks, ScanSearch, ShieldAlert, Sparkles } from "lucide-react";
-import { AnalyseButton, EmptyState, ErrorBanner, PageHeader, RiskBadge, RiskBar } from "@/components/ui";
+import { Info, ListChecks, ScanSearch } from "lucide-react";
+import { AnalyseButton, EmptyState, ErrorBanner, PageHeader } from "@/components/ui";
 import { useFinance } from "@/context/FinanceContext";
 import { formatDateTime, formatINR, RISK_META, RISK_ORDER } from "@/lib/format";
-import type { RiskLevel, Transaction, TransactionAnalysis } from "@/types/financial";
-
-function ResultCard({ t, r, defaultOpen }: { t: Transaction; r: TransactionAnalysis; defaultOpen?: boolean }) {
-  const [open, setOpen] = useState(!!defaultOpen);
-  const m = RISK_META[r.riskLevel];
-  return (
-    <div className={`card overflow-hidden animate-fade-up ${open ? "border-white/15" : ""}`}>
-      <button className="flex w-full flex-col gap-4 p-5 text-left md:flex-row md:items-center" onClick={() => setOpen(!open)} aria-expanded={open}>
-        <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border text-xl font-extrabold tabular-nums" style={{ borderColor: `${m.color}55`, color: m.color, background: `${m.color}14` }}>
-          {r.riskScore}
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="truncate font-bold">{t.merchant}</h3>
-            <RiskBadge level={r.riskLevel} />
-          </div>
-          <p className="mt-1 text-xs text-muted">
-            <span className="font-mono">{t.id}</span> · {formatDateTime(t.timestamp)} · {t.paymentMethod} · {t.location}
-          </p>
-          <div className="mt-3 max-w-md"><RiskBar score={r.riskScore} level={r.riskLevel} /></div>
-        </div>
-        <div className="flex items-center gap-4 md:flex-col md:items-end md:gap-1">
-          <p className="text-lg font-extrabold tabular-nums">{formatINR(t.amount)}</p>
-          <p className="text-xs text-muted">{r.flags.length} pattern{r.flags.length === 1 ? "" : "s"} found</p>
-        </div>
-        <ChevronDown className={`hidden h-5 w-5 shrink-0 text-muted transition-transform duration-300 md:block ${open ? "rotate-180" : ""}`} />
-      </button>
-      <div className={`grid transition-all duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-        <div className="overflow-hidden">
-          <div className="grid gap-4 border-t border-line p-5 md:grid-cols-3">
-            <div>
-              <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted"><ShieldAlert className="h-3.5 w-3.5" /> Suspicious patterns</p>
-              {r.flags.length ? (
-                <ul className="space-y-1.5">
-                  {r.flags.map((f, i) => (
-                    <li key={i} className="flex gap-2 text-sm"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: m.color }} />{f}</li>
-                  ))}
-                </ul>
-              ) : <p className="text-sm text-muted">No suspicious patterns identified.</p>}
-            </div>
-            <div>
-              <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted"><Sparkles className="h-3.5 w-3.5" /> AI explanation</p>
-              <p className="text-sm leading-relaxed text-ink/90">{r.explanation || "No explanation provided."}</p>
-            </div>
-            <div className={`rounded-xl border p-4 ${m.border} ${m.bg}`}>
-              <p className={`mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider ${m.text}`}><Lightbulb className="h-3.5 w-3.5" /> Recommended action</p>
-              <p className="text-sm leading-relaxed">{r.recommendation || "No recommendation provided."}</p>
-            </div>
-            {(t.description || t.category) && (
-              <p className="text-xs text-muted md:col-span-3">Category: {t.category}{t.description ? ` · Note: ${t.description}` : ""}</p>
-            )}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+import { AnalysisCard } from "@/components/AnalysisCard";
+import type { RiskLevel } from "@/types/financial";
 
 function LoadingState({ count }: { count: number }) {
   return (
@@ -91,7 +36,7 @@ function LoadingState({ count }: { count: number }) {
 }
 
 export default function AnalysisPage() {
-  const { transactions, results, isAnalyzing, analysisError, runAnalysis, clearAnalysisError, analyzedAt, isStale, hydrated } = useFinance();
+  const { transactions, results, isAnalyzing, analysisError, runAnalysis, clearAnalysisError, analyzedAt, isStale, hydrated, selectedTransactionId, selectTransaction } = useFinance();
   const [filter, setFilter] = useState<RiskLevel | "all">("all");
   const [sort, setSort] = useState<"risk" | "amount" | "date">("risk");
 
@@ -104,6 +49,14 @@ export default function AnalysisPage() {
     return { list, shown, counts };
   }, [transactions, results, filter, sort]);
 
+  const [openId, setOpenId] = useState<string | null | undefined>(undefined);
+  const activeId = selectedTransactionId ?? (openId === undefined ? rows.shown[0]?.t.id : openId);
+  useEffect(() => {
+    if (!selectedTransactionId) return;
+    const frame = requestAnimationFrame(() => document.getElementById(`analysis-${selectedTransactionId}`)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+    return () => cancelAnimationFrame(frame);
+  }, [selectedTransactionId]);
+  const openRelated = (id: string) => { setFilter("all"); setOpenId(id); selectTransaction(id); };
   const hasResults = rows.list.length > 0;
 
   return (
@@ -159,7 +112,7 @@ export default function AnalysisPage() {
           <div className="space-y-3">
             {rows.shown.length === 0 ? (
               <div className="card"><EmptyState icon={ScanSearch} title="Nothing in this category" description="No analysed transactions match this risk level." /></div>
-            ) : rows.shown.map(({ t, r }, i) => <ResultCard key={t.id} t={t} r={r} defaultOpen={i === 0 && filter === "all"} />)}
+            ) : rows.shown.map(({ t, r }) => <AnalysisCard key={t.id} t={t} r={r} open={activeId === t.id} onToggle={() => { selectTransaction(null); setOpenId(activeId === t.id ? null : t.id); }} onSelect={openRelated} />)}
           </div>
         </>
       )}

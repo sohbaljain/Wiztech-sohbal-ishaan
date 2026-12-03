@@ -6,6 +6,7 @@ import { ArrowRight, Bell, Bot, Fingerprint, LayoutDashboard, ListChecks, MapPin
 import { Logo, Reveal } from "@/components/ui";
 import { HeroVisual } from "@/components/landing/HeroVisual";
 import { Workflow } from "@/components/landing/Workflow";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { DashboardPreview } from "@/components/landing/DashboardPreview";
 
 const NAV = [
@@ -55,7 +56,7 @@ export default function Landing() {
           <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
             {NAV.map((n) => <a key={n.href} href={n.href} className="text-sm font-medium text-muted transition hover:text-ink">{n.label}</a>)}
           </nav>
-          <Link href="/dashboard" className="btn btn-ghost !py-2">Open dashboard <ArrowRight className="h-4 w-4" /></Link>
+          <div className="flex items-center gap-2"><ThemeToggle /><Link href="/dashboard" className="btn btn-ghost !px-3 !py-2"><span className="hidden sm:inline">Open </span>dashboard</Link></div>
         </div>
       </header>
 
@@ -71,7 +72,7 @@ export default function Landing() {
             <span className="line-mask"><span className="text-gradient" style={{ animationDelay: "240ms" }}>costs you.</span></span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg animate-fade-up" style={{ animationDelay: "650ms" }}>
-            FinGuard analyses your transactions for suspicious patterns, gives each one a clear risk score with a plain-language explanation, and turns red flags into actionable alerts.
+            Understand unusual payments. See the risk, trace the pattern, and know what to check next.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/transactions" className="btn btn-primary !px-6 !py-3.5 !text-[0.95rem] animate-fade-up" style={{ animationDelay: "750ms" }}>
@@ -93,7 +94,7 @@ export default function Landing() {
       </section>
 
       {/* 2 — Problem */}
-      <section id="problem" className="relative scroll-mt-20 border-t border-line/60 py-24 md:py-32">
+      <section id="problem" className="relative scroll-mt-20 border-t border-line/60 py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
             <Reveal>
@@ -129,9 +130,9 @@ export default function Landing() {
       </section>
 
       {/* 3 — How it works */}
-      <section id="how" className="relative scroll-mt-20 border-t border-line/60 py-24 md:py-32">
+      <section id="how" className="relative scroll-mt-20 border-t border-line/60 py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <Reveal className="mx-auto mb-16 max-w-2xl text-center">
+          <Reveal className="mx-auto mb-10 max-w-2xl text-center">
             <p className="eyebrow mb-4">How FinGuard works</p>
             <h2 className="text-4xl font-black leading-[1.05] tracking-tight md:text-5xl">From raw transactions to clear action.</h2>
           </Reveal>
@@ -140,7 +141,7 @@ export default function Landing() {
       </section>
 
       {/* 4 — Platform */}
-      <section id="platform" className="relative scroll-mt-20 border-t border-line/60 py-24 md:py-32">
+      <section id="platform" className="relative scroll-mt-20 border-t border-line/60 py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal className="mx-auto mb-14 max-w-2xl text-center">
             <p className="eyebrow mb-4">Platform overview</p>
@@ -161,7 +162,7 @@ export default function Landing() {
             ))}
           </div>
           <Reveal className="mt-16 flex flex-col items-center gap-4 text-center">
-            <Link href="/dashboard" className="btn btn-primary !px-7 !py-4 !text-base">Open the dashboard <ArrowRight className="h-5 w-5" /></Link>
+            <Link href="/dashboard" className="btn btn-primary !px-7 !py-4 !text-base">Open your safety workspace</Link>
             <p className="text-xs text-muted">Risk scores are indicators for review, not verified probabilities of fraud.</p>
           </Reveal>
         </div>

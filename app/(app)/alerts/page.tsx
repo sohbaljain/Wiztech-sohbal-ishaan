@@ -2,17 +2,18 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Bell, CheckCircle2, Clock, Info, Lightbulb, RotateCcw, ShieldCheck } from "lucide-react";
+import { Bell, CheckCircle2, Info, Lightbulb, RotateCcw, ShieldCheck } from "lucide-react";
 import { EmptyState, PageHeader, RiskBadge } from "@/components/ui";
 import { useFinance } from "@/context/FinanceContext";
 import { formatDateTime, formatINR, RISK_META } from "@/lib/format";
+import { presentAnalysis } from "@/lib/analysis-presentation";
 import type { Alert } from "@/types/financial";
 
 type Sev = Alert["severity"] | "all";
 type Status = "all" | "open" | "reviewed";
 
 export default function AlertsPage() {
-  const { alerts, setReviewed, transactions, results, analyzedAt, hydrated } = useFinance();
+  const { alerts, setReviewed, transactions, results, analyzedAt, hydrated, selectTransaction } = useFinance();
   const [sev, setSev] = useState<Sev>("all");
   const [status, setStatus] = useState<Status>("open");
 
@@ -36,7 +37,7 @@ export default function AlertsPage() {
 
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <div className="flex gap-1 rounded-xl border border-line p-1" role="tablist" aria-label="Review status">
-          {([["open", `Open (${counts.open})`], ["reviewed", `Reviewed (${counts.reviewed})`], ["all", `All (${alerts.length})`]] as const).map(([k, l]) => (
+          {([["open", `Pending (${counts.open})`], ["reviewed", `Reviewed (${counts.reviewed})`], ["all", `All (${alerts.length})`]] as const).map(([k, l]) => (
             <button key={k} role="tab" aria-selected={status === k} onClick={() => setStatus(k)} className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${status === k ? "bg-white/[0.08] text-ink" : "text-muted hover:text-ink"}`}>{l}</button>
           ))}
         </div>
@@ -64,38 +65,18 @@ export default function AlertsPage() {
           {shown.map((a) => {
             const m = RISK_META[a.severity];
             const t = txById.get(a.transactionId);
+            const view = presentAnalysis(results[a.transactionId]);
             return (
-              <article key={a.id} className={`card relative overflow-hidden p-5 animate-fade-up transition-opacity ${a.reviewed ? "opacity-70" : ""}`}>
+              <article key={a.id} className={`card relative overflow-hidden p-4 animate-fade-up ${a.reviewed ? "opacity-75" : ""}`}>
                 <span className="absolute inset-y-0 left-0 w-1" style={{ background: m.color }} />
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <RiskBadge level={a.severity} score={results[a.transactionId]?.riskScore} />
-                      {a.reviewed && <span className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-xs text-muted"><CheckCircle2 className="h-3 w-3" /> Reviewed</span>}
-                    </div>
-                    <h3 className="mt-2 truncate text-lg font-bold">{a.merchant}</h3>
-                    <p className="text-xs text-muted"><span className="font-mono">{a.transactionId}</span>{t && <> · {t.paymentMethod} · {formatDateTime(t.timestamp)}</>}</p>
-                  </div>
-                  <p className="text-xl font-extrabold tabular-nums">{formatINR(a.amount)}</p>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0"><div className="mb-2 flex flex-wrap items-center gap-2"><RiskBadge level={a.severity} score={results[a.transactionId]?.riskScore} />{a.severity === "low" && <span className="review-label">Review suggested</span>}{a.reviewed && <span className="text-xs text-muted">Reviewed</span>}</div><h3 className="font-bold">{a.merchant}</h3><p className="mt-1 font-mono text-xs text-muted">{a.transactionId}</p></div>
+                  <p className="shrink-0 text-xl font-extrabold tabular-nums">{formatINR(a.amount)}</p>
                 </div>
-                <div className="mt-4 space-y-3 text-sm">
-                  <div>
-                    <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted">Reason for flagging</p>
-                    <p className="leading-relaxed">{a.reason || "—"}</p>
-                  </div>
-                  <div className={`rounded-xl border p-3 ${m.border} ${m.bg}`}>
-                    <p className={`mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider ${m.text}`}><Lightbulb className="h-3.5 w-3.5" /> Recommended safety action</p>
-                    <p className="leading-relaxed">{a.recommendation || "—"}</p>
-                  </div>
-                </div>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
-                  <span className="flex items-center gap-1.5 text-xs text-muted"><Clock className="h-3.5 w-3.5" /> Alert raised {formatDateTime(a.createdAt)}</span>
-                  {a.reviewed ? (
-                    <button className="btn btn-ghost !py-1.5" onClick={() => setReviewed(a.id, false)}><RotateCcw className="h-3.5 w-3.5" /> Reopen</button>
-                  ) : (
-                    <button className="btn btn-primary !py-1.5" onClick={() => setReviewed(a.id, true)}><CheckCircle2 className="h-3.5 w-3.5" /> Mark as reviewed</button>
-                  )}
-                </div>
+                <ul className="my-3 flex flex-wrap gap-1.5">{view.reasons.map((reason) => <li key={reason} className="rounded-md border border-line bg-surface-2/40 px-2 py-1 text-xs">{reason}</li>)}</ul>
+                <div className="rounded-lg border border-brand/20 bg-brand/5 px-3 py-2.5 text-sm"><p className="flex items-start gap-2"><Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{view.primaryAction}</p></div>
+                <details className="disclosure mt-3"><summary>View details</summary><div className="mt-3 space-y-3 text-sm leading-relaxed text-muted"><p>{t && `${t.paymentMethod} · ${t.location} · ${formatDateTime(t.timestamp)}`}</p><p className="whitespace-pre-line">{results[a.transactionId].explanation}</p><p>{a.reason}</p><p className="whitespace-pre-line">{a.recommendation}</p><Link href="/analysis" className="text-brand underline" onClick={() => selectTransaction(a.transactionId)}>Open transaction analysis</Link></div></details>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3"><span className="text-xs text-muted">Raised {formatDateTime(a.createdAt)}</span><button className={`btn ${a.reviewed ? "btn-ghost" : "btn-primary"} !px-3 !py-2 !text-xs`} onClick={() => setReviewed(a.id, !a.reviewed)}>{a.reviewed ? <RotateCcw className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5" />}{a.reviewed ? "Reopen" : "Mark as reviewed"}</button></div>
               </article>
             );
           })}

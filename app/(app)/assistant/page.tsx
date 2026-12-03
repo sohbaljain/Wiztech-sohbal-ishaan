@@ -5,6 +5,8 @@ import { AlertTriangle, Bot, Info, RefreshCw, Send, Sparkles, Trash2, User } fro
 import { PageHeader } from "@/components/ui";
 import { useFinance } from "@/context/FinanceContext";
 import { sendChatMessage, ApiError } from "@/lib/api";
+import { formatINR } from "@/lib/format";
+import { RiskBadge } from "@/components/ui";
 import type { ChatMessage, TransactionContextItem } from "@/types/financial";
 
 const SUGGESTIONS = [
@@ -37,7 +39,8 @@ function Formatted({ text }: { text: string }) {
 }
 
 export default function AssistantPage() {
-  const { transactions, results } = useFinance();
+  const { transactions, results, selectedTransactionId, selectTransaction } = useFinance();
+  const selected = transactions.find((transaction) => transaction.id === selectedTransactionId);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -45,6 +48,10 @@ export default function AssistantPage() {
   const [loaded, setLoaded] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (selectedTransactionId) setInput(`Why was transaction ${selectedTransactionId} flagged, and what should I do next?`);
+  }, [selectedTransactionId]);
 
   useEffect(() => {
     try { const raw = sessionStorage.getItem(CHAT_KEY); if (raw) setMessages(JSON.parse(raw)); } catch { /* ignore */ }
@@ -94,6 +101,7 @@ export default function AssistantPage() {
         )}
       />
 
+      {selected && <div className="mb-3 flex flex-wrap items-center gap-3 rounded-xl border border-brand/30 bg-brand/5 p-3"><div className="flex-1"><p className="section-label">Selected transaction · {selected.id}</p><p className="mt-1 text-sm font-semibold">{selected.merchant} · {formatINR(selected.amount)}</p></div>{results[selected.id] && <RiskBadge level={results[selected.id].riskLevel} score={results[selected.id].riskScore} />}<button className="btn btn-ghost !px-2 !py-1 !text-xs" onClick={() => selectTransaction(null)}>Clear context</button></div>}
       <div className="card flex min-h-0 flex-1 flex-col overflow-hidden">
         <div className="flex items-center gap-2 border-b border-line px-5 py-3 text-xs text-muted">
           <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-brand" /></span>

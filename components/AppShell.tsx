@@ -7,6 +7,7 @@ import { ArrowLeft, Bell, Bot, LayoutDashboard, ListChecks, Menu, ScanSearch, X,
 import { Logo } from "./ui";
 import { useFinance } from "@/context/FinanceContext";
 import { USE_MOCK } from "@/lib/config";
+import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
@@ -50,6 +51,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         );
       })}
       <div className="mt-auto space-y-3">
+        <ThemeToggle />
         {USE_MOCK && (
           <div className="flex items-start gap-2 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3 text-xs text-amber-200">
             <FlaskConical className="mt-0.5 h-4 w-4 shrink-0" />

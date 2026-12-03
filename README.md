@@ -4,6 +4,8 @@ Next.js App Router + TypeScript + server-side Gemini REST. The frontend from `or
 
 Open `/` for the landing page or `/dashboard`, `/transactions`, `/analysis`, `/alerts` and `/assistant` for the app. Mocks are off by default. The shared 20-record fictional sample and downloadable CSV use the backend's tested dataset. API responses power the dashboard through `lib/api.ts` and `context/FinanceContext.tsx`.
 
+The final demo refinement adds a persistent dark/light switch, compact rule contribution bars, distinct AI context, expandable original analysis, compact alerts and a priority-review panel. Fraud Pattern Trace connects actual session records using the existing engine's merchant normalization, duplicate tolerance/window and rapid-payment window. It shows existing scores and the displayed records' combined transaction value, never a claimed loss. Select a node to inspect its analysis, or use “Ask FinGuard about this” to carry its ID and current analysis through shared session state into the existing assistant. The question is prefilled for the user to submit; tracing makes no AI calls and changes no scores.
+
 ## Run
 
 Requires Node.js 22+.

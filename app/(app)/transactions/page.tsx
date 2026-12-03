@@ -58,7 +58,7 @@ function ManualEntry({ onAdd }: { onAdd: (t: Transaction) => void }) {
     setTimeout(() => setOk(false), 2200);
   };
 
-  const err = (k: string) => errors[k] && <p className="mt-1 text-xs text-rose-300">{errors[k]}</p>;
+  const err = (k: string) => errors[k] && <p className="mt-1 rounded-md bg-rose-500/10 px-2 py-1 text-xs font-medium text-rose-300" role="alert">{errors[k]}</p>;
 
   return (
     <form onSubmit={submit} noValidate className="grid gap-4 sm:grid-cols-2">
@@ -262,7 +262,7 @@ export default function TransactionsPage() {
         <section className="card p-5 md:p-6">
           <div className="mb-5 flex gap-1 rounded-xl border border-line bg-white/[0.02] p-1">
             {([["manual", "Manual entry", PenLine], ["csv", "CSV upload", FileUp]] as const).map(([id, label, Icon]) => (
-              <button key={id} onClick={() => setTab(id)} className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition ${tab === id ? "bg-white/[0.07] text-ink shadow" : "text-muted hover:text-ink"}`}>
+              <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)} className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition ${tab === id ? "bg-brand/15 text-brand ring-1 ring-brand/30" : "text-muted hover:text-ink"}`}>
                 <Icon className="h-4 w-4" /> {label}
               </button>
             ))}

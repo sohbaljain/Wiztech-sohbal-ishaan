@@ -8,7 +8,8 @@ export interface DonutSlice { key: string; label: string; value: number; color: 
 export function DonutChart({ data, centerLabel, centerValue }: { data: DonutSlice[]; centerLabel: string; centerValue: string | number }) {
   const [shown, setShown] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
-  useEffect(() => { const id = requestAnimationFrame(() => setShown(true)); return () => cancelAnimationFrame(id); }, []);
+  const signature = data.map((slice) => `${slice.key}:${slice.value}`).join("|");
+  useEffect(() => { setShown(false); const id = requestAnimationFrame(() => requestAnimationFrame(() => setShown(true))); return () => cancelAnimationFrame(id); }, [signature]);
   const total = data.reduce((s, d) => s + d.value, 0);
   const R = 70, C = 2 * Math.PI * R, GAP = total > 0 && data.filter((d) => d.value > 0).length > 1 ? 4 : 0;
   let offset = 0;
@@ -59,7 +60,8 @@ export interface ActivityPoint { key: string; label: string; total: number; flag
 export function ActivityChart({ data }: { data: ActivityPoint[] }) {
   const [shown, setShown] = useState(false);
   const [hover, setHover] = useState<number | null>(null);
-  useEffect(() => { const id = requestAnimationFrame(() => setShown(true)); return () => cancelAnimationFrame(id); }, []);
+  const signature = data.map((point) => `${point.key}:${point.total}:${point.flagged}`).join("|");
+  useEffect(() => { setShown(false); const id = requestAnimationFrame(() => requestAnimationFrame(() => setShown(true))); return () => cancelAnimationFrame(id); }, [signature]);
   const max = Math.max(1, ...data.map((d) => d.total));
   const ticks = [1, 0.5, 0];
 

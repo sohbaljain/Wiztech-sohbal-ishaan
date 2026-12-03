@@ -37,7 +37,7 @@ export function DashboardPreview() {
   }, []);
 
   return (
-    <div ref={ref} className="relative mx-auto max-w-5xl" style={{ perspective: "1600px" }} aria-label="Illustrative dashboard preview">
+    <div ref={ref} className={`illustration dashboard-illustration relative mx-auto max-w-5xl ${tilt < 12 ? "preview-entered" : ""}`} style={{ perspective: "1600px" }} aria-label="Illustrative dashboard preview">
       <div className="absolute -inset-x-10 -bottom-10 top-10 rounded-[40px] bg-gradient-to-r from-brand/20 via-brand-2/20 to-brand/10 blur-3xl" />
       <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#080d17] shadow-[0_50px_120px_-30px_rgba(0,0,0,.8)] transition-transform duration-100 will-change-transform"
         style={{ transform: `rotateX(${tilt}deg) translateY(${y}px)` }}>
@@ -64,11 +64,11 @@ export function DashboardPreview() {
             </div>
             <div className="grid gap-3 md:grid-cols-[1fr_1.6fr]">
               <div className="flex items-center gap-4 rounded-xl border border-white/5 bg-white/[0.02] p-3">
-                <svg viewBox="0 0 42 42" className="h-20 w-20 -rotate-90">
-                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#34d399" strokeWidth="5" strokeDasharray="62 38" />
-                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#fbbf24" strokeWidth="5" strokeDasharray="18 82" strokeDashoffset="-62" />
-                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#fb923c" strokeWidth="5" strokeDasharray="12 88" strokeDashoffset="-80" />
-                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#f43f5e" strokeWidth="5" strokeDasharray="8 92" strokeDashoffset="-92" />
+                <svg viewBox="0 0 42 42" className="preview-ring h-20 w-20 -rotate-90">
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#34d399" strokeWidth="5" strokeDasharray="62 38" style={{ "--ring-dash": "62 38" } as React.CSSProperties} />
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#fbbf24" strokeWidth="5" strokeDasharray="18 82" style={{ "--ring-dash": "18 82" } as React.CSSProperties} strokeDashoffset="-62" />
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#fb923c" strokeWidth="5" strokeDasharray="12 88" style={{ "--ring-dash": "12 88" } as React.CSSProperties} strokeDashoffset="-80" />
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#f43f5e" strokeWidth="5" strokeDasharray="8 92" style={{ "--ring-dash": "8 92" } as React.CSSProperties} strokeDashoffset="-92" />
                 </svg>
                 <div className="space-y-1 text-[0.65rem] text-muted">
                   {[["#34d399", "Low"], ["#fbbf24", "Moderate"], ["#fb923c", "High"], ["#f43f5e", "Critical"]].map(([c, l]) => <p key={l} className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full" style={{ background: c }} />{l}</p>)}
@@ -76,7 +76,7 @@ export function DashboardPreview() {
               </div>
               <div className="flex h-28 items-end gap-2 rounded-xl border border-white/5 bg-white/[0.02] p-3">
                 {BARS.map((h, i) => (
-                  <div key={i} className="relative flex-1 overflow-hidden rounded-t bg-brand-2/60" style={{ height: `${h}%` }}>
+                  <div key={i} className="preview-bar relative flex-1 overflow-hidden rounded-t bg-brand-2/60" style={{ height: `${h}%`, animationDelay: `${i * 75}ms` }}>
                     <div className="absolute inset-x-0 bottom-0 bg-rose-500/80" style={{ height: `${(i * 13) % 40}%` }} />
                   </div>
                 ))}

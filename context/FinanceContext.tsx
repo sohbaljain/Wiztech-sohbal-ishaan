@@ -13,6 +13,7 @@ interface PersistedState {
   analyzedAt: string | null;
   analyzedIds: string[];
   reviewed: Record<string, boolean>;
+  selectedTransactionId: string | null;
 }
 
 interface FinanceContextValue {
@@ -32,11 +33,13 @@ interface FinanceContextValue {
   runAnalysis: () => Promise<boolean>;
   setReviewed: (alertId: string, reviewed: boolean) => void;
   clearAnalysisError: () => void;
+  selectedTransactionId: string | null;
+  selectTransaction: (id: string | null) => void;
 }
 
 const FinanceContext = createContext<FinanceContextValue | null>(null);
 
-const EMPTY: PersistedState = { transactions: [], results: {}, analyzedAt: null, analyzedIds: [], reviewed: {} };
+const EMPTY: PersistedState = { transactions: [], results: {}, analyzedAt: null, analyzedIds: [], reviewed: {}, selectedTransactionId: null };
 
 export function FinanceProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<PersistedState>(EMPTY);
@@ -83,6 +86,7 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
         transactions: s.transactions.filter((x) => x.id !== id),
         results,
         reviewed,
+        selectedTransactionId: s.selectedTransactionId === id ? null : s.selectedTransactionId,
         // Retain the analyzed snapshot so removal also marks remaining scores stale.
         analyzedIds: s.analyzedIds,
       };
@@ -150,6 +154,8 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
   }, [state.analyzedAt, state.analyzedIds, state.transactions]);
 
   const value: FinanceContextValue = {
+    selectedTransactionId: state.selectedTransactionId,
+    selectTransaction: (id) => setState((previous) => ({ ...previous, selectedTransactionId: id })),
     transactions: state.transactions,
     results: state.results,
     analyzedAt: state.analyzedAt,

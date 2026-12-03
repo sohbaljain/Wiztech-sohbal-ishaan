@@ -9,6 +9,7 @@ import { TransactionTable } from "@/components/TransactionTable";
 import { useFinance } from "@/context/FinanceContext";
 import { formatDate, formatDateTime, formatINR, RISK_META, RISK_ORDER } from "@/lib/format";
 import { getSampleTransactions } from "@/lib/sampleData";
+import { presentAnalysis } from "@/lib/analysis-presentation";
 import { deriveFinancialAnalytics, isReviewable } from "@/lib/analytics";
 
 function StatCard({ icon: Icon, label, value, format, accent, sub, delay }: { icon: React.ElementType; label: string; value: number; format?: (n: number) => string; accent: string; sub: string; delay: number }) {
@@ -24,7 +25,7 @@ function StatCard({ icon: Icon, label, value, format, accent, sub, delay }: { ic
 }
 
 export default function DashboardPage() {
-  const { transactions, results, alerts, analysisError, clearAnalysisError, analyzedAt, addTransactions, hydrated, isStale } = useFinance();
+  const { transactions, results, alerts, analysisError, clearAnalysisError, analyzedAt, addTransactions, hydrated, isStale, selectTransaction } = useFinance();
 
   const stats = useMemo(() => {
     const analysed = transactions.filter((t) => results[t.id]);
@@ -52,6 +53,7 @@ export default function DashboardPage() {
     return { analysed: analysed.length, flagged: analytics.flaggedTransactions, flaggedValue: analytics.totalFlaggedValue, highRisk: analytics.highAndCriticalTransactions, totalValue, distribution, activity, recent };
   }, [transactions, results]);
 
+  const priority = [...alerts].sort((a, b) => results[b.transactionId].riskScore - results[a.transactionId].riskScore)[0];
   if (!hydrated) return null;
 
   return (
@@ -78,6 +80,8 @@ export default function DashboardPage() {
             <StatCard icon={ShieldAlert} label="Flagged transactions" value={stats.flagged} accent="#fbbf24" sub={`${formatINR(stats.flaggedValue)} flagged value · includes contextual concerns`} delay={160} />
             <StatCard icon={Siren} label="High-risk transactions" value={stats.highRisk} accent="#f43f5e" sub="high or critical risk" delay={240} />
           </div>
+
+          {priority && <section className="priority-panel mt-4 flex flex-col gap-4 rounded-2xl border border-brand/30 bg-gradient-to-r from-brand/10 to-brand-2/5 p-4 sm:flex-row sm:items-center"><div className="flex-1"><p className="section-label text-brand">Priority review{priority.reviewed ? " · already reviewed" : ""}</p><div className="mt-2 flex flex-wrap items-center gap-2"><h2 className="font-bold">{priority.merchant}</h2><RiskBadge level={results[priority.transactionId].riskLevel} score={results[priority.transactionId].riskScore} /><strong className="ml-auto text-xl tabular-nums sm:ml-2">{formatINR(priority.amount)}</strong></div><p className="mt-1 text-sm text-muted">{presentAnalysis(results[priority.transactionId]).reasons[0] || "Review this contextual finding."}</p></div><Link href="/analysis" onClick={() => selectTransaction(priority.transactionId)} className="btn btn-primary !py-2">Open fraud analysis</Link></section>}
 
           <div className="mt-4 grid gap-4 xl:grid-cols-[0.9fr_1.1fr]">
             <section className="card p-6 animate-fade-up" style={{ animationDelay: "200ms" }}>

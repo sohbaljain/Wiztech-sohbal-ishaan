@@ -1,9 +1,19 @@
+"use client";
 import { AlertTriangle, CheckCircle2, CreditCard, IndianRupee, ShieldCheck, Smartphone } from "lucide-react";
 
 /** Decorative financial-security visual. Contains no real data. */
 export function HeroVisual() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[520px]" aria-hidden="true">
+    <div className="illustration radar-visual relative mx-auto aspect-square w-full max-w-[520px]" role="img" aria-label="Illustrative safety radar with fictional sample payments, not live banking activity" onPointerMove={(event) => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const box = event.currentTarget.getBoundingClientRect();
+      event.currentTarget.style.setProperty("--radar-x", `${(event.clientX - box.left - box.width / 2) / 45}px`);
+      event.currentTarget.style.setProperty("--radar-y", `${(event.clientY - box.top - box.height / 2) / 45}px`);
+    }} onPointerLeave={(event) => { event.currentTarget.style.setProperty("--radar-x", "0px"); event.currentTarget.style.setProperty("--radar-y", "0px"); }}>
+      <div className="radar-sweep absolute inset-[6%] rounded-full" />
+      <div className="radar-ring absolute inset-[22%] rounded-full border border-brand/40" />
+      <div className="radar-ring absolute inset-[22%] rounded-full border border-brand/25" style={{ animationDelay: "1.8s" }} />
+      <p className="illustration-caption absolute inset-x-0 bottom-0 text-center text-xs text-muted">Illustrative signals · fictional payments</p>
       {/* rings */}
       <div className="absolute inset-[6%] rounded-full border border-brand/10" />
       <div className="spin-slow absolute inset-[16%] rounded-full border border-dashed border-brand/25" />
@@ -27,15 +37,15 @@ export function HeroVisual() {
       </div>
 
       {/* floating cards */}
-      <div className="float absolute left-0 top-[14%] w-48 rounded-2xl border border-white/10 bg-[#0d1524]/85 p-3.5 shadow-2xl backdrop-blur-md">
+      <div className="radar-card radar-card-good absolute left-0 top-[14%] w-48 rounded-2xl border border-white/10 bg-[#0d1524]/85 p-3.5 shadow-2xl backdrop-blur-md">
         <div className="flex items-center gap-2.5">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand/15 text-brand"><Smartphone className="h-4 w-4" /></span>
           <div className="text-xs"><p className="font-semibold">UPI payment</p><p className="text-muted">Grocery store</p></div>
         </div>
-        <div className="mt-3 flex items-center justify-between text-xs"><span className="flex items-center gap-1 text-emerald-300"><CheckCircle2 className="h-3.5 w-3.5" />Low risk</span><span className="font-bold">₹ ••••</span></div>
+        <div className="mt-3 flex items-center justify-between text-xs"><span className="flex items-center gap-1 text-emerald-300"><CheckCircle2 className="h-3.5 w-3.5" />Routine sample</span><span className="font-bold">₹640</span></div>
       </div>
 
-      <div className="float absolute right-0 top-[44%] w-52 rounded-2xl border border-rose-500/25 bg-[#1a0f17]/85 p-3.5 shadow-2xl backdrop-blur-md" style={{ animationDelay: "1.5s" }}>
+      <div className="radar-card radar-card-alert absolute right-0 top-[44%] w-52 rounded-2xl border border-rose-500/25 bg-[#1a0f17]/85 p-3.5 shadow-2xl backdrop-blur-md" style={{ animationDelay: "1.5s" }}>
         <div className="flex items-center gap-2.5">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-rose-500/15 text-rose-300"><AlertTriangle className="h-4 w-4" /></span>
           <div className="text-xs"><p className="font-semibold">Collect request</p><p className="text-muted">Unknown recipient</p></div>

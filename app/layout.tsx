@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: 'try{document.documentElement.dataset.theme=localStorage.getItem("finguard.theme")==="light"?"light":"dark"}catch(e){}' }} /></head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <FinanceProvider>{children}</FinanceProvider>
       </body>
