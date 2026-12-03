@@ -1,0 +1,24 @@
+{
+  "transactions": [
+    { "id": "demo-001", "amount": 640, "timestamp": "2026-12-01T09:00:00+05:30", "merchant": "Fictional Green Basket", "category": "Groceries", "paymentMethod": "UPI", "location": "Pune", "description": "Weekly vegetables" },
+    { "id": "demo-002", "amount": 80, "timestamp": "2026-12-01T11:00:00+05:30", "merchant": "Fictional City Metro", "category": "Transport", "paymentMethod": "UPI", "location": "Pune", "description": "Metro commute" },
+    { "id": "demo-003", "amount": 220, "timestamp": "2026-12-01T13:00:00+05:30", "merchant": "Fictional Lunch Box", "category": "Food", "paymentMethod": "UPI", "location": "Pune", "description": "Lunch" },
+    { "id": "demo-004", "amount": 320, "timestamp": "2026-12-01T18:00:00+05:30", "merchant": "Fictional Friend A", "category": "Transfers", "paymentMethod": "UPI", "location": "Pune", "description": "Shared meal reimbursement" },
+    { "id": "demo-005", "amount": 590, "timestamp": "2026-12-02T08:00:00+05:30", "merchant": "Fictional Green Basket", "category": "Groceries", "paymentMethod": "Card", "location": "Pune", "description": "Household groceries" },
+    { "id": "demo-006", "amount": 110, "timestamp": "2026-12-02T09:00:00+05:30", "merchant": "Fictional City Cab", "category": "Transport", "paymentMethod": "UPI", "location": "Pune", "description": "Office commute" },
+    { "id": "demo-007", "amount": 240, "timestamp": "2026-12-02T13:00:00+05:30", "merchant": "Fictional Lunch Box", "category": "Food", "paymentMethod": "UPI", "location": "Pune", "description": "Lunch" },
+    { "id": "demo-008", "amount": 800, "timestamp": "2026-12-02T18:00:00+05:30", "merchant": "Fictional Fuel Stop", "category": "Transport", "paymentMethod": "Card", "location": "Pune", "description": "Scooter fuel" },
+    { "id": "demo-009", "amount": 710, "timestamp": "2026-12-03T09:00:00+05:30", "merchant": "Fictional Green Basket", "category": "Groceries", "paymentMethod": "UPI", "location": "Pune", "description": "Groceries" },
+    { "id": "demo-010", "amount": 300, "timestamp": "2026-12-03T11:00:00+05:30", "merchant": "Fictional Friend A", "category": "Transfers", "paymentMethod": "UPI", "location": "Pune", "description": "Shared supplies" },
+    { "id": "demo-011", "amount": 260, "timestamp": "2026-12-03T13:00:00+05:30", "merchant": "Fictional Lunch Box", "category": "Food", "paymentMethod": "UPI", "location": "Pune", "description": "Lunch" },
+    { "id": "demo-012", "amount": 90, "timestamp": "2026-12-03T18:00:00+05:30", "merchant": "Fictional City Metro", "category": "Transport", "paymentMethod": "UPI", "location": "Pune", "description": "Return commute" },
+    { "id": "demo-013", "amount": 25000, "timestamp": "2026-12-04T10:00:00+05:30", "merchant": "Fictional Gadget Seller", "category": "Shopping", "paymentMethod": "UPI", "location": "Hyderabad", "description": "New device payment; verify purchase authorization" },
+    { "id": "demo-014", "amount": 130, "timestamp": "2026-12-04T15:00:00+05:30", "merchant": "Fictional City Metro", "category": "Transport", "paymentMethod": "UPI", "location": "Pune", "description": "Transit top-up" },
+    { "id": "demo-015", "amount": 145, "timestamp": "2026-12-04T15:01:00+05:30", "merchant": "Fictional City Cab", "category": "Transport", "paymentMethod": "UPI", "location": "Pune", "description": "Cab payment" },
+    { "id": "demo-016", "amount": 260, "timestamp": "2026-12-04T15:02:00+05:30", "merchant": "Fictional Green Basket", "category": "Groceries", "paymentMethod": "UPI", "location": "Pune", "description": "Quick grocery stop" },
+    { "id": "demo-017", "amount": 650, "timestamp": "2026-12-04T16:00:00+05:30", "merchant": "Fictional Paper Kite Books", "category": "Shopping", "paymentMethod": "UPI", "location": "Pune", "description": "Books" },
+    { "id": "demo-018", "amount": 650, "timestamp": "2026-12-04T16:02:00+05:30", "merchant": "Fictional Paper Kite Books", "category": "Shopping", "paymentMethod": "UPI", "location": "Pune", "description": "Repeated books payment; check whether intended" },
+    { "id": "demo-019", "amount": 45000, "timestamp": "2026-12-05T02:15:00+05:30", "merchant": "Fictional Account Verification Desk", "category": "Transfers", "paymentMethod": "UPI", "location": "Pune", "description": "Urgent: update your KYC or account will be blocked. Pay now to release refund." },
+    { "id": "demo-020", "amount": 45000, "timestamp": "2026-12-05T02:17:00+05:30", "merchant": "Fictional Account Verification Desk", "category": "Transfers", "paymentMethod": "UPI", "location": "Mumbai", "description": "Urgent refund processing fee requested again" }
+  ]
+}
