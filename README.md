@@ -1,6 +1,8 @@
-# FinGuard backend
+# FinGuard — integrated app
 
-Next.js App Router + TypeScript + server-side Gemini REST. Provides transaction monitoring data, deterministic risk scoring, contextual AI analysis, reviewable alerts, financial analytics and a safety chatbot. This repository started with only a README; it contains no frontend pages, database, authentication or banking integrations. Records are supplied per request and are not persisted.
+Next.js App Router + TypeScript + server-side Gemini REST. The frontend from `origin/frontend` and functional backend run together in this app. Provides transaction monitoring, deterministic risk scoring, contextual AI analysis, reviewable alerts, financial analytics and a safety chatbot. There is no external database, authentication or banking integration. The backend processes each request in memory; the frontend retains transactions, results and review status in browser `sessionStorage` across refreshes in the same tab.
+
+Open `/` for the landing page or `/dashboard`, `/transactions`, `/analysis`, `/alerts` and `/assistant` for the app. Mocks are off by default. The shared 20-record fictional sample and downloadable CSV use the backend's tested dataset. API responses power the dashboard through `lib/api.ts` and `context/FinanceContext.tsx`.
 
 ## Run
 
@@ -68,7 +70,7 @@ async function review(transactions: Transaction[]) {
 }
 ```
 
-The pure analytics utility is safe to import in a client component; do not import `lib/server/gemini.ts`, `fraud-analysis.ts` or `chat.ts` into the browser. Put these API routes alongside the frontend when integrating, or use the frontend development server's proxy to this backend. Direct cross-origin browser access is not configured. The root `/` returning 404 is expected for this API-only project.
+The pure analytics utility is safe to import in a client component; do not import `lib/server/gemini.ts`, `fraud-analysis.ts` or `chat.ts` into the browser. Frontend pages and API routes run in the same app, so no CORS configuration is needed. Direct cross-origin browser access is not configured. The chat API client unwraps the frontend's `{ transaction, analysis? }[]` convenience type into raw transaction records; the server recomputes findings from that history.
 
 Alert criteria: `riskLevel !== "low" || flags.length > 0`. This keeps moderate transactions and evidence-supported AI concerns visible even at a low numerical score. Show severity and explanation, with review/verification actions. The backend never blocks payments or freezes accounts.
 

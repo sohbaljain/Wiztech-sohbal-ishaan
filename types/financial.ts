@@ -23,6 +23,27 @@ export interface AnalysisResponse {
   results: TransactionAnalysis[];
 }
 
+export type RiskLevel = TransactionAnalysis["riskLevel"];
+export type ChatRole = "user" | "assistant";
+export interface AnalyzeRequest { transactions: Transaction[] }
+// Frontend convenience type. lib/api.ts unwraps records before sending chat context.
+export interface TransactionContextItem { transaction: Transaction; analysis?: TransactionAnalysis }
+
+export interface Alert {
+  id: string;
+  transactionId: string;
+  severity: RiskLevel;
+  amount: number;
+  merchant: string;
+  reason: string;
+  recommendation: string;
+  createdAt: string;
+  reviewed: boolean;
+}
+
+export const CATEGORIES = ["Shopping", "Food & dining", "Groceries", "Travel", "Utilities", "Entertainment", "Transfer", "Investment", "Healthcare", "Education", "Other"] as const;
+export const PAYMENT_METHODS = ["UPI", "Card", "Bank transfer", "Other"] as const;
+
 export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
